@@ -1,6 +1,8 @@
-BioChatter provides access to chat functionality via the `Conversation` class, which is implemented in several child classes to account for differences in APIs of the LLMs. To start a conversation, we can initialise the Conversation class (here exemplified by GPT):
+BioChatter provides access to chat functionality via the `Conversation` class, which is implemented in several child classes (in the `llm_connect.py` module) to account for differences in APIs of the LLMs.To start a conversation, we can initialise the Conversation class (here exemplified by GPT):
 
 ```
+from biochatter.llm_connect import GptConversation
+
 convo = GptConversation(
         model_name="gpt-3.5-turbo",
         prompts={},
