@@ -1,0 +1,64 @@
+To increase accessibility of databases, we can leverage the [BioCypher](https://biocypher.org) integration of BioChatter. In BioCypher, we use a YAML configuration (`schema_config.yaml`) to specify the contents of the knowledge graph and their ontological associations. We also generate a more extensive, but essentially similar YAML file during the BioCypher creation of a knowledge graph (`schema_info.yaml`), which contains more information pertinent to LLM interaction with the database. The current prototypical implementation of query generation through an LLM is implemented in the `prompts.py` module on the example of a Neo4j knowledge graph connection.
+
+## Connecting
+
+Currently, BioChatter does not handle database connectivity, but simply returns a query for a given language. The application using BioChatter should establish connectivity and send the query to the database, as is implemented in ChatGSE, for instance.
+
+## Querying
+
+The generation of a query based on BioCypher configuration files is a multi-step process. This is partly to account for the limited token input space of some models, and partly to better be able to test and compare the individual steps. We will implement a wrapper function that goes through the steps automatically soon, but for now the steps need to be run individually.
+
+### Setup
+
+We use the `BioCypherPrompt` class to handle the LLM conversation.
+
+```
+from biochatter.prompts import BioCypherPrompt
+prompt_engine = BioCypherPrompt(
+    schema_config_or_info_path="test/test_schema_config.yaml"
+)
+```
+
+This will load the `schema_config.yaml` or `schema_info.yaml` (preferred) file and set up the conversation.
+
+### Entity selection
+
+Starting from the `schema_config.yaml` or `schema_info.yaml` (preferred) file, we first have the model decide which entities in the database are relevant to the user's question.
+
+```
+success = prompt_engine.select_entities(
+    question="Which genes are associated with mucoviscidosis?"
+)
+```
+
+This will select a number of entities from the database schema to be used subsequently, and return True or False to indicate success.
+
+### Property selection
+
+To not unnecessarily waste token input space, we are only interested in selecting properties of entities that are of interest given the question asked. We do so in the second step, which uses the entities and relationships determined in the first step.
+
+```
+success = prompt_engine.select_properties(
+    question="Which genes are associated with mucoviscidosis?",
+    entities=["Gene", "Disease"],
+    relationships=["GeneToDiseaseAssociation"],
+)
+```
+
+This will select a number of properties to be used in the query, and also return True or False to indicate success.
+
+### Query generation
+
+Finally, we will use the entities and relationships, as well as the selected properties, to ask the LLM to generate a query in the desired language.
+
+```
+query = prompt_engine.generate_query(
+    question="Which genes are associated with mucoviscidosis?",
+    entities=["Gene", "Disease"],
+    relationships=["GeneToDiseaseAssociation"],
+    properties={"Disease": ["name", "ICD10", "DSM5"]},
+    database_language="Cypher",
+)
+```
+
+This will return (hopefully) a query that can be used in the database query language (e.g., Cypher).
