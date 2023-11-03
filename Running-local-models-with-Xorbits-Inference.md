@@ -12,7 +12,25 @@ To run Xinference locally on your computer or a workstation available on your ne
 
 After installation, you can run the model ([locally](https://github.com/xorbitsai/inference#local) using `xinference` or in a [distributed](https://github.com/xorbitsai/inference#distributed) fashion. After startup, you can visit the local server address in your browser (standard is `http://localhost:9997`) and select and start your desired model. There is a large selection of predefined models to choose from, as well as the possibility to add your own favourite models to the framework. You will see your running models in the `Running Models` tab, once they have started.
 
-## Connecting to the model
+Alternatively, you can deploy (and query) your model via the Xinference Python client:
+
+```
+from xinference.client import Client
+
+client = Client("http://localhost:9997")
+model_uid = client.launch_model(model_name="chatglm2")
+model = client.get_model(model_uid)
+
+chat_history = []
+prompt = "What is the largest animal?"
+model.chat(
+    prompt,
+    chat_history,
+    generate_config={"max_tokens": 1024}
+)
+```
+
+## Connecting to the model from BioChatter
 
 All that remains once Xinference has started your model is to tell BioChatter the API endpoint of your deployed model via the `base_url` parameter of the `GenericOpenAIConversation` class. For instance:
 
