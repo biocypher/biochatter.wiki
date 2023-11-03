@@ -14,7 +14,7 @@ After installation, you can run the model ([locally](https://github.com/xorbitsa
 
 Alternatively, you can deploy (and query) your model via the Xinference Python client:
 
-```
+```python
 from xinference.client import Client
 
 client = Client("http://localhost:9997")
@@ -34,7 +34,7 @@ model.chat(
 
 All that remains once Xinference has started your model is to tell BioChatter the API endpoint of your deployed model via the `base_url` parameter of the `GenericOpenAIConversation` class. For instance:
 
-```
+```python
 from biochatter.llm_connect import GenericOpenAIConversation
 
 base_url = "http://llm.nedrex.net/v1"
