@@ -1,0 +1,28 @@
+[Xorbits Inference](https://github.com/xorbitsai/inference) is an open-source toolkit for running local models, particularly language models. To support BioChatter applications in local and protected contexts, we provide API access through the [LangChain OpenAI Xinference](https://python.langchain.com/docs/integrations/llms/xinference) module.
+
+## Usage
+
+Usage is essentially the same as when calling the official OpenAI API, but uses the `GenericOpenAIConversation` class under the hood. Interaction with the class is possible in the exact same way as with the standard class.
+
+## Installation
+
+To run Xinference locally on your computer or a workstation available on your network, follow the [official instructions](https://github.com/xorbitsai/inference) for your type of hardware. Briefly, this includes installing the `xinference` and `ctransformers` Python libraries into an environment of your choice, as well as a hardware-specific installation of the `llama-ccp-python` library.
+
+## Deploying your model
+
+After installation, you can run the model ([locally](https://github.com/xorbitsai/inference#local) using `xinference` or in a [distributed](https://github.com/xorbitsai/inference#distributed) fashion. After startup, you can visit the local server address in your browser (standard is `http://localhost:9997`) and select and start your desired model. There is a large selection of predefined models to choose from, as well as the possibility to add your own favourite models to the framework.
+
+## Connecting to the model
+
+All that remains once Xinference has started your model is to tell BioChatter the API endpoint of your deployed model via the `base_url` parameter of the `GenericOpenAIConversation` class. For instance:
+
+```
+base_url = "http://llm.nedrex.net/v1"
+conversation = GenericOpenAIConversation(
+         base_url=base_url,
+         prompts={},
+         split_correction=False,
+     )
+conversation.set_api_key(os.getenv("MODEL_API_KEY", "none"))
+response, token_usage, correction = conversation.query("Hello world!")
+```
