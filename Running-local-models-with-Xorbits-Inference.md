@@ -18,7 +18,7 @@ Alternatively, you can deploy (and query) your model via the Xinference Python c
 from xinference.client import Client
 
 client = Client("http://localhost:9997")
-model_uid = client.launch_model(model_name="chatglm2")  # download model from HuggingFace and start
+model_uid = client.launch_model(model_name="chatglm2")  # download model from HuggingFace and deploy
 model = client.get_model(model_uid)
 
 chat_history = []
