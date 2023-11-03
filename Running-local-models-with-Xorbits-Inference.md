@@ -10,7 +10,7 @@ To run Xinference locally on your computer or a workstation available on your ne
 
 ## Deploying your model
 
-After installation, you can run the model ([locally](https://github.com/xorbitsai/inference#local) using `xinference` or in a [distributed](https://github.com/xorbitsai/inference#distributed) fashion. After startup, you can visit the local server address in your browser (standard is `http://localhost:9997`) and select and start your desired model. There is a large selection of predefined models to choose from, as well as the possibility to add your own favourite models to the framework.
+After installation, you can run the model ([locally](https://github.com/xorbitsai/inference#local) using `xinference` or in a [distributed](https://github.com/xorbitsai/inference#distributed) fashion. After startup, you can visit the local server address in your browser (standard is `http://localhost:9997`) and select and start your desired model. There is a large selection of predefined models to choose from, as well as the possibility to add your own favourite models to the framework. You will see your running models in the `Running Models` tab, once they have started.
 
 ## Connecting to the model
 
