@@ -1,4 +1,4 @@
-[Xorbits Inference](https://github.com/xorbitsai/inference) is an open-source toolkit for running local models, particularly language models. To support BioChatter applications in local and protected contexts, we provide API access through the [LangChain OpenAI Xinference](https://python.langchain.com/docs/integrations/llms/xinference) module.
+[Xorbits Inference](https://github.com/xorbitsai/inference) is an open-source toolkit for running local models, particularly language models. To support BioChatter applications in local and protected contexts, we provide API access through the [LangChain OpenAI Xinference](https://python.langchain.com/docs/integrations/llms/xinference) module. Briefly, this module allows to connect to any open-source model supported by Xinference via the state-of-the-art and easy-to-use OpenAI API. This allows local access to essentially all relevant open-source models, including [these builtin models](https://github.com/xorbitsai/inference#builtin-models), at very little setup cost.
 
 ## Usage
 
