@@ -6,7 +6,7 @@ Usage is essentially the same as when calling the official OpenAI API, but uses 
 
 ## Deploying locally via Docker
 
-We have created a Docker workflow that allows the deployment of builtin Xinference models, [here](https://github.com/AndiMajore/xinference-docker-built-in). It will soon be available via Dockerhub. There is another workflow that allows mounting (potentially) any compatible model from HuggingFace, [here](https://github.com/AndiMajore/xinference-docker-hf).
+We have created a Docker workflow that allows the deployment of builtin Xinference models, [here](https://github.com/biocypher/xinference-docker-builtin). It will soon be available via Dockerhub. There is another workflow that allows mounting (potentially) any compatible model from HuggingFace, [here](https://github.com/AndiMajore/xinference-docker-hf).
 
 ## Deploying locally without Docker
 
