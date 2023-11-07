@@ -21,7 +21,7 @@ conversation.append_system_message("System Message")
 
 Similarly, the user queries (`HumanMessage`) are passed to the conversation using `convo.append_user_message("User Message")`. For purposes of keeping track of the conversation history, we can also append the model's responses as `AIMessage` using `convo.append_ai_message`. 
 
-## Querying the model
+## Query the model
 
 After setting up the conversation in this way, for instance by establishing a flattery component (e.g. 'You are an assistant to a researcher ...'), the model can be queried using the `query` function.
 
