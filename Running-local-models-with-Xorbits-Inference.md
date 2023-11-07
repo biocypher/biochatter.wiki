@@ -4,11 +4,17 @@
 
 Usage is essentially the same as when calling the official OpenAI API, but uses the `GenericOpenAIConversation` class under the hood. Interaction with the class is possible in the exact same way as with the standard class.
 
-## Installation
+## Deploying locally via Docker
+
+We have created a Docker workflow that allows the deployment of builtin Xinference models, [here](https://github.com/AndiMajore/xinference-docker-built-in). It will soon be available via Dockerhub. There is another workflow that allows mounting (potentially) any compatible model from HuggingFace, [here](https://github.com/AndiMajore/xinference-docker-hf).
+
+## Deploying locally without Docker
+
+### Installation
 
 To run Xinference locally on your computer or a workstation available on your network, follow the [official instructions](https://github.com/xorbitsai/inference) for your type of hardware. Briefly, this includes installing the `xinference` and `ctransformers` Python libraries into an environment of your choice, as well as a hardware-specific installation of the `llama-ccp-python` library.
 
-## Deploying your model
+### Deploying your model
 
 After installation, you can run the model ([locally](https://github.com/xorbitsai/inference#local) using `xinference` or in a [distributed](https://github.com/xorbitsai/inference#distributed) fashion. After startup, you can visit the local server address in your browser (standard is `http://localhost:9997`) and select and start your desired model. There is a large selection of predefined models to choose from, as well as the possibility to add your own favourite models to the framework. You will see your running models in the `Running Models` tab, once they have started.
 
@@ -29,10 +35,6 @@ model.chat(
     generate_config={"max_tokens": 1024}
 )
 ```
-
-## Deploying locally via Docker
-
-We have created a Docker workflow that allows the deployment of builtin Xinference models, [here](https://github.com/AndiMajore/xinference-docker-built-in). It will soon be available via Dockerhub. There is another workflow that allows mounting (potentially) any compatible model from HuggingFace, [here](https://github.com/AndiMajore/xinference-docker-hf).
 
 ## Connecting to the model from BioChatter
 
