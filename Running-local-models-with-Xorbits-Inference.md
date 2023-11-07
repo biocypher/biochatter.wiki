@@ -30,6 +30,10 @@ model.chat(
 )
 ```
 
+## Deploying locally via Docker
+
+We have created a Docker workflow that allows the deployment of builtin Xinference models, [here](https://github.com/AndiMajore/xinference-docker-built-in). It will soon be available via Dockerhub.
+
 ## Connecting to the model from BioChatter
 
 All that remains once Xinference has started your model is to tell BioChatter the API endpoint of your deployed model via the `base_url` parameter of the `GenericOpenAIConversation` class. For instance:
