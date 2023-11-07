@@ -2,7 +2,7 @@
 
 ## Usage
 
-Usage is essentially the same as when calling the official OpenAI API, but uses the `GenericOpenAIConversation` class under the hood. Interaction with the class is possible in the exact same way as with the standard class.
+Usage is essentially the same as when calling the official OpenAI API, but uses the `GenericOpenAIConversation` class under the hood. Interaction with the class is possible in the exact same way as with the [standard class](Basic chat).
 
 ## Deploying locally via Docker
 
