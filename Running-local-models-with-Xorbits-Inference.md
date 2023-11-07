@@ -32,7 +32,7 @@ model.chat(
 
 ## Deploying locally via Docker
 
-We have created a Docker workflow that allows the deployment of builtin Xinference models, [here](https://github.com/AndiMajore/xinference-docker-built-in). It will soon be available via Dockerhub.
+We have created a Docker workflow that allows the deployment of builtin Xinference models, [here](https://github.com/AndiMajore/xinference-docker-built-in). It will soon be available via Dockerhub. There is another workflow that allows mounting (potentially) any compatible model from HuggingFace, [here](https://github.com/AndiMajore/xinference-docker-hf).
 
 ## Connecting to the model from BioChatter
 
