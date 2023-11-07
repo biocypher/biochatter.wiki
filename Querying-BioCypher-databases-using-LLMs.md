@@ -12,10 +12,10 @@ The generation of a query based on BioCypher configuration files is a multi-step
 
 We use the `BioCypherPrompt` class to handle the LLM conversation.
 
-```
+```python
 from biochatter.prompts import BioCypherPrompt
 prompt_engine = BioCypherPrompt(
-    schema_config_or_info_path="test/test_schema_config.yaml"
+    schema_config_or_info_path="test/schema_info.yaml"
 )
 ```
 
@@ -25,7 +25,7 @@ This will load the `schema_config.yaml` or `schema_info.yaml` (preferred) file a
 
 Starting from the `schema_config.yaml` or `schema_info.yaml` (preferred) file, we first have the model decide which entities in the database are relevant to the user's question.
 
-```
+```python
 success = prompt_engine.select_entities(
     question="Which genes are associated with mucoviscidosis?"
 )
@@ -37,7 +37,7 @@ This will select a number of entities from the database schema to be used subseq
 
 To not unnecessarily waste token input space, we are only interested in selecting properties of entities that are of interest given the question asked. We do so in the second step, which uses the entities and relationships determined in the first step.
 
-```
+```python
 success = prompt_engine.select_properties(
     question="Which genes are associated with mucoviscidosis?",
     entities=["Gene", "Disease"],
@@ -51,7 +51,7 @@ This will select a number of properties to be used in the query, and also return
 
 Finally, we will use the entities and relationships, as well as the selected properties, to ask the LLM to generate a query in the desired language.
 
-```
+```python
 query = prompt_engine.generate_query(
     question="Which genes are associated with mucoviscidosis?",
     entities=["Gene", "Disease"],
