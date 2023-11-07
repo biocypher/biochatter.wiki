@@ -4,15 +4,15 @@ To connect to a vector database for using semantic similarity search, we provide
 
 To connect to a vector DB host, we can use the corresponding class:
 
-```
+```python
 from biochatter.vectorstore_host import VectorDatabaseHostMilvus
 
 dbHost = VectorDatabaseHostMilvus(
-        embedding_func=OpenAIEmbeddings(),
-        connection_args={"host": _HOST, "port": _PORT},
-        embedding_collection_name=EMBEDDING_NAME,
-        metadata_collection_name=METADATA_NAME
-    )
+    embedding_func=OpenAIEmbeddings(),
+    connection_args={"host": _HOST, "port": _PORT},
+    embedding_collection_name=EMBEDDING_NAME,
+    metadata_collection_name=METADATA_NAME
+)
 ```
 
 This establishes a connection with the vector database (using a host IP and port) and uses two collections, one for the embeddings and one for the metadata of embedded text (e.g. the title and authors of the paper that was embedded).
@@ -21,7 +21,7 @@ This establishes a connection with the vector database (using a host IP and port
 
 To embed text from documents, we use the LangChain and BioChatter functionalities for processing and passing the text to the vector database.
 
-```
+```python
 from biochatter.vectorstore import DocumentReader()
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 
@@ -45,7 +45,7 @@ The dbHost class takes care of calling an embedding model, storing the embedding
 
 To perform a semantic similarity search, all that is left to do is pass a question or statement to the `dbHost`, which will be embedded and compared to the present embeddings, returning a number `k` most similar text fragments.
 
-```
+```python
 results = dbHost.similarity_search(
     query="Semantic similarity search query",
     k=3,
@@ -56,7 +56,7 @@ results = dbHost.similarity_search(
 
 Using the collections we created at setup, we can delete entries in the vector database using their IDs. We can also return a list of all collected docs to determine which we want to delete.
 
-```
+```python
 docs = dbHost.get_all_documents()
 res = dbHost.remove_document(docs[0]["id"])
 ```
