@@ -4,7 +4,7 @@ BioChatter provides access to chat functionality via the `Conversation` class, w
 
 To start a conversation, we can initialise the Conversation class (here exemplified by GPT):
 
-```
+```python
 from biochatter.llm_connect import GptConversation
 
 convo = GptConversation(
@@ -15,7 +15,7 @@ convo = GptConversation(
 
 It is possible to supply a dictionary of prompts to the conversation from the outset, which is formatted in a way to correspond to the different roles of the conversation, i.e., primary and correcting models. Prompts with the `primary_model_prompts` key will be appended to the System Messages of the primary model, and `correcting_agent_prompts` will be appended to the System Messages of the correction model at setup. If we pass a dictionary without these keys (or an empty one), there will be no system messages appended to the models. They can however be introduced later by using the following method:
 
-```
+```python
 convo.append_system_message("System Message")
 ```
 
@@ -25,7 +25,7 @@ Similarly, the user queries (`HumanMessage`) are passed to the conversation usin
 
 After setting up the conversation in this way, for instance by establishing a flattery component (e.g. 'You are an assistant to a researcher ...'), the model can be queried using the `query` function.
 
-```
+```python
 msg, token_usage, correction = convo.query('Question here')
 ```
 
