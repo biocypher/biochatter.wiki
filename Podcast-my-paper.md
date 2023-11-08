@@ -40,5 +40,5 @@ If using the OpenAI text-to-speech API, multiple files will be generated with in
 If you installed BioChatter with poetry, you can run the script like this:
 
 ```bash
-poetry run scripts/podcast_single_document.py test/dcn.pdf test/test.mp3
+poetry run python scripts/podcast_single_document.py test/dcn.pdf test/test.mp3
 ```
