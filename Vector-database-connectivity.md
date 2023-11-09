@@ -4,7 +4,7 @@ These functions are provided by the modules `vectorstore_host.py` (for maintaini
 This is implemented in the [ChatGSE](https://github.com/biocypher/ChatGSE) Docker workflow and the BioChatter Docker compose found in this repository.
 To start Milvus on its own in these repositories, you can call `docker compose up -d standalone` (`standalone` being the Milvus endpoint, which starts two other services alongside it).
 
-## Connecting
+# Connecting
 
 To connect to a vector DB host, we can use the corresponding class:
 
@@ -21,7 +21,7 @@ dbHost = VectorDatabaseHostMilvus(
 
 This establishes a connection with the vector database (using a host IP and port) and uses two collections, one for the embeddings and one for the metadata of embedded text (e.g. the title and authors of the paper that was embedded).
 
-## Embedding documents
+# Embedding documents
 
 To embed text from documents, we use the LangChain and BioChatter functionalities for processing and passing the text to the vector database.
 
@@ -45,7 +45,7 @@ doc_id = dbHost.store_embeddings(splitted_docs)
 
 The dbHost class takes care of calling an embedding model, storing the embedding in the database, and returning a document ID that can be used to refer to the stored document.
 
-## Semantic search
+# Semantic search
 
 To perform a semantic similarity search, all that is left to do is pass a question or statement to the `dbHost`, which will be embedded and compared to the present embeddings, returning a number `k` most similar text fragments.
 
@@ -56,7 +56,7 @@ results = dbHost.similarity_search(
 )
 ```
 
-## Vectorstore management
+# Vectorstore management
 
 Using the collections we created at setup, we can delete entries in the vector database using their IDs. We can also return a list of all collected docs to determine which we want to delete.
 

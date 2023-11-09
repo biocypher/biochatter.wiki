@@ -3,19 +3,19 @@ In BioCypher, we use a YAML configuration (`schema_config.yaml`) to specify the 
 We also generate a more extensive, but essentially similar YAML file during the BioCypher creation of a knowledge graph (`schema_info.yaml`), which contains more information pertinent to LLM interaction with the database.
 The current prototypical implementation of query generation through an LLM is implemented in the `prompts.py` module on the example of a Neo4j knowledge graph connection.
 
-## Connecting
+# Connecting
 
 Currently, BioChatter does not handle database connectivity, but simply returns a query for a given language.
 The application using BioChatter should establish connectivity and send the query to the database, as is implemented in ChatGSE, for instance.
 For a demonstration using a simple Docker compose setup, see the [Pole Crime Dataset demo repository](https://github.com/biocypher/pole).
 
-## Querying
+# Querying
 
 The generation of a query based on BioCypher configuration files is a multi-step process.
 This is partly to account for the limited token input space of some models, and partly to better be able to test and compare the individual steps.
 We will implement a wrapper function that goes through the steps automatically soon, but for now the steps need to be run individually.
 
-### Setup
+## Setup
 
 We use the `BioCypherPromptEngine` class to handle the LLM conversation.
 
@@ -28,7 +28,7 @@ prompt_engine = BioCypherPromptEngine(
 
 This will load the `schema_config.yaml` or `schema_info.yaml` (preferred) file and set up the conversation.
 
-### Query generation
+## Query generation
 
 Using the `generate_query` wrapper, we can generate a query from a question and a database language.
 
@@ -42,7 +42,7 @@ query = prompt_engine.generate_query(
 This will return a query that can be used in the database query language (e.g., Cypher).
 This end to end process executes the steps detailed below, namely, entity selection, relationship selection, and property selection, as well as the generation of the final query using the selected components.
 
-### Entity selection
+## Entity selection
 
 Starting from the `schema_config.yaml` or `schema_info.yaml` (preferred) file, we first have the model decide which entities in the database are relevant to the user's question.
 
@@ -54,7 +54,7 @@ success = prompt_engine._select_entities(
 
 This will select a number of entities from the database schema to be used subsequently, and return True or False to indicate success.
 
-### Relationship selection
+## Relationship selection
 
 Next, we will use the entities determined in the first step to select relationships between them.
 The entities selected in the first step will be stored in the `selected_entities` attribute of the `BioCypherPromptEngine` instance, and the question is stored in the `question` attribute.
@@ -64,7 +64,7 @@ Both are automatically used to select relationships.
 success = prompt_engine._select_relationships()
 ```
 
-### Property selection
+## Property selection
 
 To not unnecessarily waste token input space, we are only interested in selecting properties of entities that are of interest given the question asked.
 We do so in the third step, which uses the entities and relationships determined in the first steps.

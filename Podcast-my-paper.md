@@ -1,7 +1,7 @@
 We provide a module to perform document processing and text-to-speech to enable listening to any document in podcast style.
 The functionality can be accessed through the podcast API or by running the script `scripts/podcast_single_document.py`.
 
-## API access
+# API access
 
 The podcast API is available through the `podcast` module.
 An end-to-end workflow looks like this (modified from the test module):
@@ -30,7 +30,7 @@ This example uses the paid OpenAI text-to-speech API to generate the audio file.
 The default of the `podcast_to_file` function is to use the free Google text-to-speech API.
 When using OpenAI, due to the input length limit of 4096 characters, the podcast is split into multiple parts indicated by integer suffixes.
 
-## Command line access
+# Command line access
 
 To generate a podcast from a single document more quickly, you can use the `scripts/podcast_single_document.py` script.
 It accepts two arguments, the path to the document and the path to the desired output file.
