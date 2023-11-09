@@ -17,6 +17,20 @@ The result files are simple CSVs that can be found in `benchmark/results` and co
 To achieve modularity, we use pytest fixtures and parametrization.
 For instance, to add a new model, we can modify the `MODEL_NAMES` list in the query generation test module, or the `EMBEDDING_MODELS` and `CHUNK_SIZES` lists in the vector database test module.
 
+# Calibration
+
+To ensure valid assessment of LLM performance, we need to ensure calibration and technical validity of the benchmarking framework.
+More recent LLMs in particular may be problematic when using publicly available benchmark datasets, since they could have been used for training the model.
+This is particularly relevant in closed-source (e.g., OpenAI) models.
+Thus, we need to consider strategies for avoiding contamination, such as hand-crafting datasets, carefully testing for contamination, or using perturbation strategies to generate new datasets from existing ones.
+Advanced scenarios could utilise LLMs as "examiners," allowing more flexible test design and free-form answers.
+There is much research into these phenomena, all of which should be considered in the maintenance of this testing framework.
+
+# Aspects of benchmarking
+
+In the following, we will detail the different aspects of benchmarking that we are currently testing.
+This is a living document that will be updated as we add new tests and test modules.
+
 ## Models
 
 Naturally the biggest impact on BioChatter performance comes with the model used.
