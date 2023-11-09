@@ -6,10 +6,16 @@ The benchmark uses the pytest framework to orchestrate the evaluation of a numbe
 The benchmark is run on a regular basis, and the results are published on the [BioChatter website](https://biocypher.github.io/biochatter/).
 (Currently in development.)
 The benchmarking suite can be found in the `benchmark` directory of the BioChatter repository.
-It can be executed using standard pytest syntax, e.g., `poetry run pytest benchmark/`.
+It can be executed using standard pytest syntax, e.g., `poetry run pytest benchmark`.
 
 To allow flexible extension of the benchmark, we have implemeted a modular test framework that uses pytest fixtures to allow easy addition of new models and tasks.
 All setup is done in the `conftest.py` file in the `benchmark` directory.
+For management of result files, we use the `RESULT_FILES` list in the `conftest.py` file.
+Each benchmarking module imports the `RESULT_FILES` list and retrieves the path to the result file it should write to.
+The result files are simple CSVs that can be found in `benchmark/results` and contain scores for all executed combination of parameters.
+
+To achieve modularity, we use pytest fixtures and parametrization.
+For instance, to add a new model, we can modify the `MODEL_NAMES` list in the query generation test module, or the `EMBEDDING_MODELS` and `CHUNK_SIZES` lists in the vector database test module.
 
 ## Models
 
