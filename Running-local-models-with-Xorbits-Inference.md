@@ -2,7 +2,7 @@
 
 # Usage
 
-Usage is essentially the same as when calling the official OpenAI API, but uses the `GenericOpenAIConversation` class under the hood. Interaction with the class is possible in the exact same way as with the [standard class](Basic-chat).
+Usage is essentially the same as when calling the official OpenAI API, but uses the `XinferenceConversation` class under the hood. Interaction with the class is possible in the exact same way as with the [standard class](Basic-chat).
 
 # Deploying locally via Docker
 
@@ -38,16 +38,15 @@ model.chat(
 
 # Connecting to the model from BioChatter
 
-All that remains once Xinference has started your model is to tell BioChatter the API endpoint of your deployed model via the `base_url` parameter of the `GenericOpenAIConversation` class. For instance:
+All that remains once Xinference has started your model is to tell BioChatter the API endpoint of your deployed model via the `base_url` parameter of the `XinferenceConversation` class. For instance:
 
 ```python
 from biochatter.llm_connect import GenericOpenAIConversation
 
-base_url = "http://llm.nedrex.net/v1"
-conversation = GenericOpenAIConversation(
-         base_url=base_url,
+conversation = XinferenceConversation(
+         base_url="http://llm.biocypher.org",
          prompts={},
-         split_correction=False,
+         correct=False,
      )
 conversation.set_api_key(os.getenv("MODEL_API_KEY", "none"))
 response, token_usage, correction = conversation.query("Hello world!")
