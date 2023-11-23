@@ -1,4 +1,4 @@
-[Xorbits Inference](https://github.com/xorbitsai/inference) is an open-source toolkit for running local models, particularly language models. To support BioChatter applications in local and protected contexts, we provide API access through the [LangChain OpenAI Xinference](https://python.langchain.com/docs/integrations/llms/xinference) module. Briefly, this module allows to connect to any open-source model supported by Xinference via the state-of-the-art and easy-to-use OpenAI API. This allows local access to essentially all relevant open-source models, including [these builtin models](https://github.com/xorbitsai/inference#builtin-models), at very little setup cost.
+[Xorbits Inference](https://github.com/xorbitsai/inference) is an open-source toolkit for running open-source models, particularly language models. To support BioChatter applications in local and protected contexts, we provide API access through the [LangChain OpenAI Xinference](https://python.langchain.com/docs/integrations/llms/xinference) module. Briefly, this module allows to connect to any open-source model supported by Xinference via the state-of-the-art and easy-to-use OpenAI API. This allows local and remote access to essentially all relevant open-source models, including [these builtin models](https://github.com/xorbitsai/inference#builtin-models), at very little setup cost.
 
 # Usage
 
@@ -51,3 +51,7 @@ conversation = XinferenceConversation(
 conversation.set_api_key(os.getenv("MODEL_API_KEY", "none"))
 response, token_usage, correction = conversation.query("Hello world!")
 ```
+
+# Public endpoint
+
+We maintain a public API endpoint of an xinference instance at `https://llm.biocypher.org/v1`. Please note that this is a testing endpoint that may be subject to rapid changes or downtimes. It usually runs one conversational and one embedding model.
